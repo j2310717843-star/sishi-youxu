@@ -66,12 +66,12 @@ def make_outro():
     center_text(d, (0, 200, W, 280), "四 时 有 序", F("STXINGKA.TTF", 76), INK)
     center_text(d, (0, 286, W, 330), "— 感 谢 观 看 —", F("simkai.ttf", 30), CINNABAR)
     lines = [
-        "在线预览：https://YOUR-NAME.github.io/sishi-youxu/",
-        "源码仓库：https://github.com/YOUR-NAME/sishi-youxu",
+        "在线预览：https://j2310717843-star.github.io/sishi-youxu/",
+        "源码仓库：https://github.com/j2310717843-star/sishi-youxu",
         "",
         "纯手写 HTML5 + CSS3 + 原生 JavaScript · 无任何框架",
         "插图与配乐均由 Python 程序化原创生成",
-        "制作人：蒋国豪",
+        "制作人：蒋国豪　｜　17 班　｜　学号 243817311710",
     ]
     y = 380
     for i, ln in enumerate(lines):

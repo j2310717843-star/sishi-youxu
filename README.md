@@ -3,11 +3,11 @@
 > 《Web 前端》课程期末考核作业 —— 以「二十四节气」为主题的传统文化展示网站
 > 纯手写 HTML5 + CSS3 + 原生 JavaScript，**未使用任何前端框架 / UI 库**。
 
-- **在线预览（GitHub Pages）**：`https://YOUR-NAME.github.io/sishi-youxu/`
-- **源码仓库**：`https://github.com/YOUR-NAME/sishi-youxu`
+- **在线预览（GitHub Pages）**：`https://j2310717843-star.github.io/sishi-youxu/`
+- **源码仓库**：`https://github.com/j2310717843-star/sishi-youxu`
 - **制作人**：蒋国豪（17 班，学号 243817311710）
 
-> 上面两处 `YOUR-NAME` 请替换成自己的 GitHub 用户名后再提交，替换步骤如下文「部署到 GitHub Pages」。
+> 上面两处 `j2310717843-star` 请替换成自己的 GitHub 用户名后再提交，替换步骤如下文「部署到 GitHub Pages」。
 
 ---
 
@@ -108,14 +108,14 @@ git init
 git add .
 git commit -m "feat: 四时有序 · 节气里的中国 期末作业"
 git branch -M main
-git remote add origin https://github.com/YOUR-NAME/sishi-youxu.git
+git remote add origin https://github.com/j2310717843-star/sishi-youxu.git
 git push -u origin main
 ```
 
 然后在仓库页面：**Settings → Pages → Build and deployment → Source 选择 `Deploy from a branch` → Branch 选择 `main` / 根目录 → Save**。
-约 1 分钟后访问 `https://YOUR-NAME.github.io/sishi-youxu/`。
+约 1 分钟后访问 `https://j2310717843-star.github.io/sishi-youxu/`。
 
-> 记得把本文件开头与 `video/demo.mp4` 片尾卡片中的 `YOUR-NAME` 一并替换成真实用户名。
+> 记得把本文件开头与 `video/demo.mp4` 片尾卡片中的 `j2310717843-star` 一并替换成真实用户名。
 > 若要替换视频片尾卡片，重新运行 `build/make_video.py` 即可（需本机安装 FFmpeg 与 Python）。
 
 ## 七、素材与原创性
@@ -139,4 +139,4 @@ Chrome / Edge / Firefox / Safari 最新版本；已适配 1440 / 1024 / 768 / 37
 - 邮箱：2310717843@qq.com
 - 电话：182-2808-8059
 
-> 提交前请把本文件开头与演示视频片尾的 YOUR-NAME 替换为你的 GitHub 用户名。
+> 提交前请把本文件开头与演示视频片尾的 j2310717843-star 替换为你的 GitHub 用户名。
