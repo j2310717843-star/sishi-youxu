@@ -1,6 +1,0 @@
-file 'E:/deepseek/web-final-project/build/video_tmp/seg_intro.mp4'
-file 'E:/deepseek/web-final-project/build/video_tmp/seg_index.mp4'
-file 'E:/deepseek/web-final-project/build/video_tmp/seg_jieqi.mp4'
-file 'E:/deepseek/web-final-project/build/video_tmp/seg_shici.mp4'
-file 'E:/deepseek/web-final-project/build/video_tmp/seg_hudong.mp4'
-file 'E:/deepseek/web-final-project/build/video_tmp/seg_outro.mp4'
