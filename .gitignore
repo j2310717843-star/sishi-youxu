@@ -1,0 +1,8 @@
+# 系统与编辑器噪音
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Python 缓存（build 目录里是生成脚本）
+__pycache__/
+*.pyc

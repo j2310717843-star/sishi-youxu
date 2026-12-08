@@ -1,0 +1,406 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="二十四节气完整档案：按春夏秋冬四季分组，含节气时间、含义、三候物候与农事习俗。">
+  <meta name="keywords" content="二十四节气,节气时间表,物候,三候,农事习俗">
+  <meta name="author" content="蒋国豪">
+  <title>二十四节气 · 节气档案 | 四时有序</title>
+  <link rel="icon" type="image/png" href="images/seal.png">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="返回首页">
+        <img src="images/seal.png" alt="四时有序印章标识">
+        <span class="brand-text">
+          <span class="brand-name">四时有序</span>
+          <span class="brand-sub">节气里的中国</span>
+        </span>
+      </a>
+      <nav aria-label="主导航">
+        <ul class="nav-list" id="navList">
+          <li><a href="index.html">首页</a></li>
+          <li><a href="jieqi.html" class="is-active">二十四节气</a></li>
+          <li><a href="shici.html">节气诗词</a></li>
+          <li><a href="hudong.html">节气互动</a></li>
+        </ul>
+      </nav>
+      <button class="nav-toggle" id="navToggle" aria-label="展开导航菜单" aria-expanded="false" aria-controls="navList">
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- 页头 -->
+    <section class="page-hero">
+      <div class="page-hero-inner">
+        <nav class="breadcrumb" aria-label="面包屑导航">
+          <a href="index.html">首页</a><span class="sep">/</span><span>二十四节气</span>
+        </nav>
+        <h1 class="page-title">二十四节气 · 节气档案</h1>
+        <p class="page-desc">依四时之序，录二十四气之名、之时、之候。点击季节可快速定位，亦可按季筛选细看。</p>
+      </div>
+    </section>
+
+    <!-- 筛选 + 四季卡片 -->
+    <section class="section">
+      <div class="container">
+        <div class="filter-bar reveal" role="group" aria-label="按季节筛选节气">
+          <button class="filter-btn is-active" data-filter="all">全部节气</button>
+          <button class="filter-btn" data-filter="spring">春 · 六节气</button>
+          <button class="filter-btn" data-filter="summer">夏 · 六节气</button>
+          <button class="filter-btn" data-filter="autumn">秋 · 六节气</button>
+          <button class="filter-btn" data-filter="winter">冬 · 六节气</button>
+        </div>
+
+        <!-- 春 -->
+        <div class="season-block reveal" id="spring" data-block="spring">
+          <div class="season-block-head">
+            <span class="season-block-char">春</span>
+            <div class="season-block-meta">
+              <div class="cn">春 生</div>
+              <div class="en">Spring · Six Solar Terms</div>
+              <div class="range">立春至谷雨 ｜ 约 2 月 4 日 — 4 月 20 日</div>
+            </div>
+          </div>
+          <div class="term-grid">
+            <article class="term-card" data-season="spring">
+              <div class="term-top"><h3 class="term-name">立春</h3><span class="term-no">01 / 24</span></div>
+              <div class="term-date">2 月 3—5 日</div>
+              <p class="term-desc">二十四节气之首，东风送暖，万物复苏，一年的农事自此开端。</p>
+              <div class="term-hou"><span class="k">三候</span>东风解冻 · 蛰虫始振 · 鱼陟负冰</div>
+            </article>
+            <article class="term-card" data-season="spring">
+              <div class="term-top"><h3 class="term-name">雨水</h3><span class="term-no">02 / 24</span></div>
+              <div class="term-date">2 月 18—20 日</div>
+              <p class="term-desc">降水渐多，冰雪消融，草木在细雨中悄然萌动。</p>
+              <div class="term-hou"><span class="k">三候</span>獺祭鱼 · 候雁北 · 草木萌动</div>
+            </article>
+            <article class="term-card" data-season="spring">
+              <div class="term-top"><h3 class="term-name">惊蛰</h3><span class="term-no">03 / 24</span></div>
+              <div class="term-date">3 月 5—7 日</div>
+              <p class="term-desc">春雷乍动，惊醒蛰伏于土中的虫豸，天地间生机勃发。</p>
+              <div class="term-hou"><span class="k">三候</span>桃始华 · 仓庚鸣 · 鹰化为鸠</div>
+            </article>
+            <article class="term-card" data-season="spring">
+              <div class="term-top"><h3 class="term-name">春分</h3><span class="term-no">04 / 24</span></div>
+              <div class="term-date">3 月 20—22 日</div>
+              <p class="term-desc">昼夜平分，寒暑相均，燕子北归，正是踏青好时节。</p>
+              <div class="term-hou"><span class="k">三候</span>玄鸟至 · 雷乃发声 · 始电</div>
+            </article>
+            <article class="term-card" data-season="spring">
+              <div class="term-top"><h3 class="term-name">清明</h3><span class="term-no">05 / 24</span></div>
+              <div class="term-date">4 月 4—6 日</div>
+              <p class="term-desc">气清景明，万物皆显。既是节气，也是慎终追远的传统节日。</p>
+              <div class="term-hou"><span class="k">三候</span>桐始华 · 田鼠化为鴽 · 虹始见</div>
+            </article>
+            <article class="term-card" data-season="spring">
+              <div class="term-top"><h3 class="term-name">谷雨</h3><span class="term-no">06 / 24</span></div>
+              <div class="term-date">4 月 19—21 日</div>
+              <p class="term-desc">雨生百谷，播种移苗。春之末章，为夏的繁盛积蓄力量。</p>
+              <div class="term-hou"><span class="k">三候</span>萍始生 · 鸣鸠拂其羽 · 戴胜降于桑</div>
+            </article>
+          </div>
+        </div>
+
+        <!-- 夏 -->
+        <div class="season-block reveal" id="summer" data-block="summer">
+          <div class="season-block-head">
+            <span class="season-block-char">夏</span>
+            <div class="season-block-meta">
+              <div class="cn">夏 长</div>
+              <div class="en">Summer · Six Solar Terms</div>
+              <div class="range">立夏至大暑 ｜ 约 5 月 5 日 — 7 月 23 日</div>
+            </div>
+          </div>
+          <div class="term-grid">
+            <article class="term-card" data-season="summer">
+              <div class="term-top"><h3 class="term-name">立夏</h3><span class="term-no">07 / 24</span></div>
+              <div class="term-date">5 月 5—7 日</div>
+              <p class="term-desc">万物至此皆长大，蛙声起、蝼蝈鸣，夏季自此开始。</p>
+              <div class="term-hou"><span class="k">三候</span>蝼蝈鸣 · 蚯蚓出 · 王瓜生</div>
+            </article>
+            <article class="term-card" data-season="summer">
+              <div class="term-top"><h3 class="term-name">小满</h3><span class="term-no">08 / 24</span></div>
+              <div class="term-date">5 月 20—22 日</div>
+              <p class="term-desc">麦粒渐满而未熟，小得盈满，是恰到好处的生活哲学。</p>
+              <div class="term-hou"><span class="k">三候</span>苦菜秀 · 靡草死 · 麦秋至</div>
+            </article>
+            <article class="term-card" data-season="summer">
+              <div class="term-top"><h3 class="term-name">芒种</h3><span class="term-no">09 / 24</span></div>
+              <div class="term-date">6 月 5—7 日</div>
+              <p class="term-desc">有芒之麦可收，有芒之稻可种，是一年中最忙的"双抢"时节。</p>
+              <div class="term-hou"><span class="k">三候</span>螳螂生 · 鵙始鸣 · 反舌无声</div>
+            </article>
+            <article class="term-card" data-season="summer">
+              <div class="term-top"><h3 class="term-name">夏至</h3><span class="term-no">10 / 24</span></div>
+              <div class="term-date">6 月 21—22 日</div>
+              <p class="term-desc">北半球白昼最长，日影最短，此后暑气渐盛。</p>
+              <div class="term-hou"><span class="k">三候</span>鹿角解 · 蜩始鸣 · 半夏生</div>
+            </article>
+            <article class="term-card" data-season="summer">
+              <div class="term-top"><h3 class="term-name">小暑</h3><span class="term-no">11 / 24</span></div>
+              <div class="term-date">7 月 6—8 日</div>
+              <p class="term-desc">暑气始盛，温风而至，蝉鸣阵阵，进入一年中最热的前奏。</p>
+              <div class="term-hou"><span class="k">三候</span>温风至 · 蟋蟀居宇 · 鹰始鸷</div>
+            </article>
+            <article class="term-card" data-season="summer">
+              <div class="term-top"><h3 class="term-name">大暑</h3><span class="term-no">12 / 24</span></div>
+              <div class="term-date">7 月 22—24 日</div>
+              <p class="term-desc">一年中最热的时段，湿热交蒸，雷雨频繁，是万物疯长的盛夏。</p>
+              <div class="term-hou"><span class="k">三候</span>腐草为萤 · 土润溽暑 · 大雨时行</div>
+            </article>
+          </div>
+        </div>
+
+        <!-- 秋 -->
+        <div class="season-block reveal" id="autumn" data-block="autumn">
+          <div class="season-block-head">
+            <span class="season-block-char">秋</span>
+            <div class="season-block-meta">
+              <div class="cn">秋 收</div>
+              <div class="en">Autumn · Six Solar Terms</div>
+              <div class="range">立秋至霜降 ｜ 约 8 月 7 日 — 10 月 23 日</div>
+            </div>
+          </div>
+          <div class="term-grid">
+            <article class="term-card" data-season="autumn">
+              <div class="term-top"><h3 class="term-name">立秋</h3><span class="term-no">13 / 24</span></div>
+              <div class="term-date">8 月 7—9 日</div>
+              <p class="term-desc">凉风初起，暑气未消，秋意已在清晨的叶尖上悄悄署名。</p>
+              <div class="term-hou"><span class="k">三候</span>凉风至 · 白露降 · 寒蝉鸣</div>
+            </article>
+            <article class="term-card" data-season="autumn">
+              <div class="term-top"><h3 class="term-name">处暑</h3><span class="term-no">14 / 24</span></div>
+              <div class="term-date">8 月 22—24 日</div>
+              <p class="term-desc">"处"为终止，暑气至此而止，天高云淡，秋意渐浓。</p>
+              <div class="term-hou"><span class="k">三候</span>鹰乃祭鸟 · 天地始肃 · 禾乃登</div>
+            </article>
+            <article class="term-card" data-season="autumn">
+              <div class="term-top"><h3 class="term-name">白露</h3><span class="term-no">15 / 24</span></div>
+              <div class="term-date">9 月 7—9 日</div>
+              <p class="term-desc">昼夜温差加大，晨起草叶凝露如玉，"露从今夜白"。</p>
+              <div class="term-hou"><span class="k">三候</span>鸿雁来 · 玄鸟归 · 群鸟养羞</div>
+            </article>
+            <article class="term-card" data-season="autumn">
+              <div class="term-top"><h3 class="term-name">秋分</h3><span class="term-no">16 / 24</span></div>
+              <div class="term-date">9 月 22—24 日</div>
+              <p class="term-desc">昼夜再次均分，秋色平分，此后昼短夜长，寒意渐生。</p>
+              <div class="term-hou"><span class="k">三候</span>雷始收声 · 蛰虫坯户 · 水始涸</div>
+            </article>
+            <article class="term-card" data-season="autumn">
+              <div class="term-top"><h3 class="term-name">寒露</h3><span class="term-no">17 / 24</span></div>
+              <div class="term-date">10 月 8—9 日</div>
+              <p class="term-desc">露水更凉，将要凝霜，菊花开遍，正是登高赏秋时。</p>
+              <div class="term-hou"><span class="k">三候</span>鸿雁来宾 · 雀入大水为蛤 · 菊有黄华</div>
+            </article>
+            <article class="term-card" data-season="autumn">
+              <div class="term-top"><h3 class="term-name">霜降</h3><span class="term-no">18 / 24</span></div>
+              <div class="term-date">10 月 23—24 日</div>
+              <p class="term-desc">秋之末章，霜始降，草木黄落，万物在寒意中走向收藏。</p>
+              <div class="term-hou"><span class="k">三候</span>豺乃祭兽 · 草木黄落 · 蛰虫咸俯</div>
+            </article>
+          </div>
+        </div>
+
+        <!-- 冬 -->
+        <div class="season-block reveal" id="winter" data-block="winter">
+          <div class="season-block-head">
+            <span class="season-block-char">冬</span>
+            <div class="season-block-meta">
+              <div class="cn">冬 藏</div>
+              <div class="en">Winter · Six Solar Terms</div>
+              <div class="range">立冬至大寒 ｜ 约 11 月 7 日 — 次年 1 月 21 日</div>
+            </div>
+          </div>
+          <div class="term-grid">
+            <article class="term-card" data-season="winter">
+              <div class="term-top"><h3 class="term-name">立冬</h3><span class="term-no">19 / 24</span></div>
+              <div class="term-date">11 月 7—8 日</div>
+              <p class="term-desc">水始冰、地始冻，万物收藏，冬季自此开始。</p>
+              <div class="term-hou"><span class="k">三候</span>水始冰 · 地始冻 · 雉入大水为蜃</div>
+            </article>
+            <article class="term-card" data-season="winter">
+              <div class="term-top"><h3 class="term-name">小雪</h3><span class="term-no">20 / 24</span></div>
+              <div class="term-date">11 月 22—23 日</div>
+              <p class="term-desc">天气渐寒，始降初雪，雪量尚小，尚未封冻。</p>
+              <div class="term-hou"><span class="k">三候</span>虹藏不见 · 天气上升地气下降 · 闭塞而成冬</div>
+            </article>
+            <article class="term-card" data-season="winter">
+              <div class="term-top"><h3 class="term-name">大雪</h3><span class="term-no">21 / 24</span></div>
+              <div class="term-date">12 月 6—8 日</div>
+              <p class="term-desc">降雪增多，天地银装，是"夜深知雪重"的静谧时节。</p>
+              <div class="term-hou"><span class="k">三候</span>鹖鴠不鸣 · 虎始交 · 荔挺出</div>
+            </article>
+            <article class="term-card" data-season="winter">
+              <div class="term-top"><h3 class="term-name">冬至</h3><span class="term-no">22 / 24</span></div>
+              <div class="term-date">12 月 21—23 日</div>
+              <p class="term-desc">白昼最短，阴极阳生。"冬至大如年"，南北皆有食俗。</p>
+              <div class="term-hou"><span class="k">三候</span>蚯蚓结 · 麋角解 · 水泉动</div>
+            </article>
+            <article class="term-card" data-season="winter">
+              <div class="term-top"><h3 class="term-name">小寒</h3><span class="term-no">23 / 24</span></div>
+              <div class="term-date">1 月 5—7 日</div>
+              <p class="term-desc">冷气积久而寒，虽名为"小"，却常是一年中最冷的时段之一。</p>
+              <div class="term-hou"><span class="k">三候</span>雁北乡 · 鹊始巢 · 雉始雊</div>
+            </article>
+            <article class="term-card" data-season="winter">
+              <div class="term-top"><h3 class="term-name">大寒</h3><span class="term-no">24 / 24</span></div>
+              <div class="term-date">1 月 20—21 日</div>
+              <p class="term-desc">岁末之寒，冷到极致。大寒过后，又是新一轮的春回大地。</p>
+              <div class="term-hou"><span class="k">三候</span>鸡始乳 · 征鸟厉疾 · 水泽腹坚</div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 节气时间表 -->
+    <section class="section section--bg">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">一览无余</span>
+          <h2 class="section-title">二十四节气 <span class="accent">时间表</span></h2>
+          <div class="ink-divider"><span></span></div>
+          <p class="section-sub">公历日期为常年约值，具体每年略有浮动</p>
+        </div>
+
+        <div class="table-wrap reveal">
+          <table class="term-table">
+            <caption class="visually-hidden">二十四节气公历时间与含义对照表</caption>
+            <thead>
+              <tr>
+                <th scope="col">序</th>
+                <th scope="col">季节</th>
+                <th scope="col">节气</th>
+                <th scope="col">公历日期</th>
+                <th scope="col">节气含义</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>01</td><td class="td-season">春</td><td class="td-name">立春</td><td>2 月 3—5 日</td><td>春季开始，东风解冻，万物复苏</td></tr>
+              <tr><td>02</td><td class="td-season">春</td><td class="td-name">雨水</td><td>2 月 18—20 日</td><td>降雨开始，雨量渐增，草木萌动</td></tr>
+              <tr><td>03</td><td class="td-season">春</td><td class="td-name">惊蛰</td><td>3 月 5—7 日</td><td>春雷始鸣，惊醒蛰伏越冬的虫豸</td></tr>
+              <tr><td>04</td><td class="td-season">春</td><td class="td-name">春分</td><td>3 月 20—22 日</td><td>昼夜平分，寒暑相均，燕子北归</td></tr>
+              <tr><td>05</td><td class="td-season">春</td><td class="td-name">清明</td><td>4 月 4—6 日</td><td>气清景明，草木繁茂，亦为传统祭祖节日</td></tr>
+              <tr><td>06</td><td class="td-season">春</td><td class="td-name">谷雨</td><td>4 月 19—21 日</td><td>雨生百谷，播种移苗，春将尽而夏欲来</td></tr>
+              <tr><td>07</td><td class="td-season">夏</td><td class="td-name">立夏</td><td>5 月 5—7 日</td><td>夏季开始，万物繁茂，蛙声一片</td></tr>
+              <tr><td>08</td><td class="td-season">夏</td><td class="td-name">小满</td><td>5 月 20—22 日</td><td>麦粒渐满而未熟，小得盈满</td></tr>
+              <tr><td>09</td><td class="td-season">夏</td><td class="td-name">芒种</td><td>6 月 5—7 日</td><td>有芒作物可收可种，农事最忙</td></tr>
+              <tr><td>10</td><td class="td-season">夏</td><td class="td-name">夏至</td><td>6 月 21—22 日</td><td>白昼最长，日影最短，暑气渐盛</td></tr>
+              <tr><td>11</td><td class="td-season">夏</td><td class="td-name">小暑</td><td>7 月 6—8 日</td><td>暑气始盛，温风至，蝉鸣阵阵</td></tr>
+              <tr><td>12</td><td class="td-season">夏</td><td class="td-name">大暑</td><td>7 月 22—24 日</td><td>一年最热，湿热交蒸，雷雨频繁</td></tr>
+              <tr><td>13</td><td class="td-season">秋</td><td class="td-name">立秋</td><td>8 月 7—9 日</td><td>秋季开始，凉风渐起，暑气未消</td></tr>
+              <tr><td>14</td><td class="td-season">秋</td><td class="td-name">处暑</td><td>8 月 22—24 日</td><td>暑气至此而止，天高云淡</td></tr>
+              <tr><td>15</td><td class="td-season">秋</td><td class="td-name">白露</td><td>9 月 7—9 日</td><td>昼夜温差加大，晨露凝白如玉</td></tr>
+              <tr><td>16</td><td class="td-season">秋</td><td class="td-name">秋分</td><td>9 月 22—24 日</td><td>昼夜再次均分，秋色平分</td></tr>
+              <tr><td>17</td><td class="td-season">秋</td><td class="td-name">寒露</td><td>10 月 8—9 日</td><td>露水转凉将凝，菊花开遍</td></tr>
+              <tr><td>18</td><td class="td-season">秋</td><td class="td-name">霜降</td><td>10 月 23—24 日</td><td>霜始降，草木黄落，秋之末章</td></tr>
+              <tr><td>19</td><td class="td-season">冬</td><td class="td-name">立冬</td><td>11 月 7—8 日</td><td>冬季开始，水冰地冻，万物收藏</td></tr>
+              <tr><td>20</td><td class="td-season">冬</td><td class="td-name">小雪</td><td>11 月 22—23 日</td><td>天气渐寒，始降初雪，雪量尚小</td></tr>
+              <tr><td>21</td><td class="td-season">冬</td><td class="td-name">大雪</td><td>12 月 6—8 日</td><td>降雪增多，天地银装</td></tr>
+              <tr><td>22</td><td class="td-season">冬</td><td class="td-name">冬至</td><td>12 月 21—23 日</td><td>白昼最短，阴极阳生，民间素有庆贺之俗</td></tr>
+              <tr><td>23</td><td class="td-season">冬</td><td class="td-name">小寒</td><td>1 月 5—7 日</td><td>冷气积久而寒，常为一年最冷时</td></tr>
+              <tr><td>24</td><td class="td-season">冬</td><td class="td-name">大寒</td><td>1 月 20—21 日</td><td>岁末之寒，冷到极致，而后春回</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 农事与习俗 -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">应时而作</span>
+          <h2 class="section-title">节气里的 <span class="accent">农事与习俗</span></h2>
+          <div class="ink-divider"><span></span></div>
+        </div>
+
+        <div class="two-col">
+          <div class="list-panel reveal d1">
+            <h3>节气农事（有序列表）</h3>
+            <ol class="ordered-list">
+              <li>立春过后，北方整地保墒，南方开始春耕备种。</li>
+              <li>清明前后，正是"种瓜点豆"的黄金时节。</li>
+              <li>芒种时节，抢收小麦、抢插稻秧，农事最为繁忙。</li>
+              <li>小暑大暑，田间管理以防旱防涝、防治病虫害为重。</li>
+              <li>秋分前后，秋收秋种，颗粒归仓。</li>
+              <li>冬至农闲，兴修水利，为来年春耕蓄力。</li>
+            </ol>
+          </div>
+
+          <div class="list-panel reveal d2">
+            <h3>节气习俗（无序列表）</h3>
+            <ul class="bullet-list">
+              <li>立春"咬春"：吃春饼、萝卜，寓意迎春纳福。</li>
+              <li>清明扫墓踏青，插柳戴柳，追思与游春并行。</li>
+              <li>立夏称人、吃蛋，祈愿平安度夏。</li>
+              <li>夏至吃面，"冬至饺子夏至面"流传至今。</li>
+              <li>立秋"贴秋膘"，以美食补养夏日消耗。</li>
+              <li>冬至吃饺子或汤圆，取团圆美满之意。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <img src="images/seal.png" alt="四时有序印章">
+            <span class="name">四时有序</span>
+          </div>
+          <p class="footer-about">
+            一个以二十四节气为主题的传统文化展示网站。以水墨为笔、以节气为序，
+            记录四时更迭中的物候、农事与诗意，愿你在匆忙的日子里，仍能感知季节的呼吸。
+          </p>
+        </div>
+        <div>
+          <h3 class="footer-title">站点导航</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">首页</a></li>
+            <li><a href="jieqi.html">二十四节气</a></li>
+            <li><a href="shici.html">节气诗词</a></li>
+            <li><a href="hudong.html">节气互动</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-title">关于与联系</h3>
+          <ul class="footer-contact">
+            <li><span class="k">制作人</span><span>蒋国豪（Web 前端设计）</span></li>
+            <li><span class="k">班　级</span><span>17 班　｜　学号 243817311710</span></li>
+            <li><span class="k">邮　箱</span><span>2310717843@qq.com</span></li>
+            <li><span class="k">电　话</span><span>182-2808-8059</span></li>
+          </ul>
+          <p class="footer-author">
+            本作品为 Web 前端课程期末考核项目，页面结构、样式与交互均为手工编写，
+            插画与配乐由程序原创生成。
+          </p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="copy">© 2026 <span>四时有序 · 节气里的中国</span> 版权所有 ｜ 仅供学习交流使用</p>
+        <p>Designed &amp; Coded by 蒋国豪 ｜ 建议使用现代浏览器浏览</p>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-top" id="backTop" aria-label="回到顶部">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 19V5M5 12l7-7 7 7"></path>
+    </svg>
+  </button>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

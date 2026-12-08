@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="节气互动：二十四节气知识小测验与留言板，用 JavaScript 实现表单校验、判分与本地留言存储。">
+  <meta name="keywords" content="节气测验,节气知识,留言板,表单,JavaScript交互">
+  <meta name="author" content="蒋国豪">
+  <title>节气互动 · 测一测与留言 | 四时有序</title>
+  <link rel="icon" type="image/png" href="images/seal.png">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="返回首页">
+        <img src="images/seal.png" alt="四时有序印章标识">
+        <span class="brand-text">
+          <span class="brand-name">四时有序</span>
+          <span class="brand-sub">节气里的中国</span>
+        </span>
+      </a>
+      <nav aria-label="主导航">
+        <ul class="nav-list" id="navList">
+          <li><a href="index.html">首页</a></li>
+          <li><a href="jieqi.html">二十四节气</a></li>
+          <li><a href="shici.html">节气诗词</a></li>
+          <li><a href="hudong.html" class="is-active">节气互动</a></li>
+        </ul>
+      </nav>
+      <button class="nav-toggle" id="navToggle" aria-label="展开导航菜单" aria-expanded="false" aria-controls="navList">
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="page-hero-inner">
+        <nav class="breadcrumb" aria-label="面包屑导航">
+          <a href="index.html">首页</a><span class="sep">/</span><span>节气互动</span>
+        </nav>
+        <h1 class="page-title">节气互动 · 知时与会友</h1>
+        <p class="page-desc">先来测一测你对二十四节气的了解，再在留言板写下你与节气的故事。全部交互由 JavaScript 实现。</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="interact-grid">
+
+          <!-- ============ 左：知识小测验 ============ -->
+          <div class="form-card reveal">
+            <h2>节气知识小测验</h2>
+            <p class="form-tip">共 5 题，选择你认为正确的选项，提交后即可查看得分与点评。</p>
+
+            <form id="quizForm" novalidate>
+              <div class="quiz-item">
+                <p class="quiz-q"><span class="no">Q1</span>一年之中，白昼最长的是哪个节气？</p>
+                <div class="radio-row">
+                  <label><input type="radio" name="q1" value="A"> 春分</label>
+                  <label><input type="radio" name="q1" value="B"> 夏至</label>
+                  <label><input type="radio" name="q1" value="C"> 秋分</label>
+                  <label><input type="radio" name="q1" value="D"> 冬至</label>
+                </div>
+              </div>
+
+              <div class="quiz-item">
+                <p class="quiz-q"><span class="no">Q2</span>"清明忙种麦，谷雨种大田"主要体现了节气与什么的关系？</p>
+                <div class="radio-row">
+                  <label><input type="radio" name="q2" value="A"> 农事耕作</label>
+                  <label><input type="radio" name="q2" value="B"> 军事征伐</label>
+                  <label><input type="radio" name="q2" value="C"> 科举考试</label>
+                  <label><input type="radio" name="q2" value="D"> 商贸往来</label>
+                </div>
+              </div>
+
+              <div class="quiz-item">
+                <p class="quiz-q"><span class="no">Q3</span>二十四节气被列入联合国教科文组织人类非物质文化遗产代表作名录，是在哪一年？</p>
+                <div class="radio-row">
+                  <label><input type="radio" name="q3" value="A"> 2014 年</label>
+                  <label><input type="radio" name="q3" value="B"> 2016 年</label>
+                  <label><input type="radio" name="q3" value="C"> 2018 年</label>
+                  <label><input type="radio" name="q3" value="D"> 2020 年</label>
+                </div>
+              </div>
+
+              <div class="quiz-item">
+                <p class="quiz-q"><span class="no">Q4</span>下列哪个节气标志着夏季的开始？</p>
+                <div class="radio-row">
+                  <label><input type="radio" name="q4" value="A"> 立夏</label>
+                  <label><input type="radio" name="q4" value="B"> 小满</label>
+                  <label><input type="radio" name="q4" value="C"> 芒种</label>
+                  <label><input type="radio" name="q4" value="D"> 夏至</label>
+                </div>
+              </div>
+
+              <div class="quiz-item">
+                <p class="quiz-q"><span class="no">Q5</span>每个节气分为"三候"，每一候大约是多少天？</p>
+                <div class="radio-row">
+                  <label><input type="radio" name="q5" value="A"> 3 天</label>
+                  <label><input type="radio" name="q5" value="B"> 5 天</label>
+                  <label><input type="radio" name="q5" value="C"> 7 天</label>
+                  <label><input type="radio" name="q5" value="D"> 10 天</label>
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn--solid">提交答案</button>
+                <button type="reset" class="btn btn--ghost">重新作答</button>
+                <span class="form-msg" id="quizMsg"></span>
+              </div>
+
+              <div class="quiz-result" id="quizResult" aria-live="polite">
+                <div class="quiz-score" id="quizScore">0<small> / 5</small></div>
+                <p class="quiz-comment" id="quizComment"></p>
+              </div>
+            </form>
+          </div>
+
+          <!-- ============ 右：留言板 ============ -->
+          <div class="form-card reveal d2">
+            <h2>节气留言板</h2>
+            <p class="form-tip">写下你最喜欢的节气与理由，提交后会显示在下方（数据保存在本机浏览器中）。</p>
+
+            <form id="msgForm" novalidate>
+              <div class="field" id="f-name">
+                <label for="mName">你的称呼<span class="req">*</span></label>
+                <input class="input" type="text" id="mName" name="name" placeholder="例如：爱看云的阿禾" autocomplete="nickname">
+                <span class="err">请填写 2—12 个字的称呼</span>
+              </div>
+
+              <div class="field" id="f-email">
+                <label for="mEmail">邮箱<span class="req">*</span></label>
+                <input class="input" type="email" id="mEmail" name="email" placeholder="name@example.com" autocomplete="email">
+                <span class="err">请填写正确的邮箱地址</span>
+              </div>
+
+              <div class="field" id="f-term">
+                <label for="mTerm">最喜爱的节气<span class="req">*</span></label>
+                <select class="select" id="mTerm" name="term">
+                  <option value="">— 请选择 —</option>
+                  <optgroup label="春">
+                    <option>立春</option><option>雨水</option><option>惊蛰</option>
+                    <option>春分</option><option>清明</option><option>谷雨</option>
+                  </optgroup>
+                  <optgroup label="夏">
+                    <option>立夏</option><option>小满</option><option>芒种</option>
+                    <option>夏至</option><option>小暑</option><option>大暑</option>
+                  </optgroup>
+                  <optgroup label="秋">
+                    <option>立秋</option><option>处暑</option><option>白露</option>
+                    <option>秋分</option><option>寒露</option><option>霜降</option>
+                  </optgroup>
+                  <optgroup label="冬">
+                    <option>立冬</option><option>小雪</option><option>大雪</option>
+                    <option>冬至</option><option>小寒</option><option>大寒</option>
+                  </optgroup>
+                </select>
+                <span class="err">请选择一个节气</span>
+              </div>
+
+              <div class="field">
+                <label for="mLove">对节气的喜爱程度</label>
+                <div class="range-row">
+                  <input type="range" id="mLove" name="love" min="1" max="5" value="5" step="1">
+                  <span class="range-val" id="loveVal">5 分</span>
+                </div>
+              </div>
+
+              <div class="field" id="f-text">
+                <label for="mText">你的留言<span class="req">*</span></label>
+                <textarea class="textarea" id="mText" name="text" placeholder="说说你与这个节气有关的一段记忆或感受……（不少于 5 个字）"></textarea>
+                <span class="err">留言内容不少于 5 个字</span>
+              </div>
+
+              <div class="field" id="f-agree">
+                <label class="check-row">
+                  <input type="checkbox" id="mAgree" name="agree">
+                  <span>我已阅读并同意留言仅作学习交流展示之用<span class="req">*</span></span>
+                </label>
+                <span class="err">请勾选同意后再提交</span>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn--solid">发表留言</button>
+                <span class="form-msg" id="msgTip"></span>
+              </div>
+            </form>
+
+            <h3 style="font-family:var(--font-kai); font-size:18px; letter-spacing:0.14em; margin:30px 0 0; color:var(--ink);">最近留言</h3>
+            <div class="msg-list" id="msgList">
+              <p class="empty-hint" id="msgEmpty">还没有留言，来写下第一条吧～</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <img src="images/seal.png" alt="四时有序印章">
+            <span class="name">四时有序</span>
+          </div>
+          <p class="footer-about">
+            一个以二十四节气为主题的传统文化展示网站。以水墨为笔、以节气为序，
+            记录四时更迭中的物候、农事与诗意，愿你在匆忙的日子里，仍能感知季节的呼吸。
+          </p>
+        </div>
+        <div>
+          <h3 class="footer-title">站点导航</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">首页</a></li>
+            <li><a href="jieqi.html">二十四节气</a></li>
+            <li><a href="shici.html">节气诗词</a></li>
+            <li><a href="hudong.html">节气互动</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-title">关于与联系</h3>
+          <ul class="footer-contact">
+            <li><span class="k">制作人</span><span>蒋国豪（Web 前端设计）</span></li>
+            <li><span class="k">班　级</span><span>17 班　｜　学号 243817311710</span></li>
+            <li><span class="k">邮　箱</span><span>2310717843@qq.com</span></li>
+            <li><span class="k">电　话</span><span>182-2808-8059</span></li>
+          </ul>
+          <p class="footer-author">
+            本作品为 Web 前端课程期末考核项目，页面结构、样式与交互均为手工编写，
+            插画与配乐由程序原创生成。
+          </p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="copy">© 2026 <span>四时有序 · 节气里的中国</span> 版权所有 ｜ 仅供学习交流使用</p>
+        <p>Designed &amp; Coded by 蒋国豪 ｜ 建议使用现代浏览器浏览</p>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-top" id="backTop" aria-label="回到顶部">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 19V5M5 12l7-7 7 7"></path>
+    </svg>
+  </button>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

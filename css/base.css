@@ -1,0 +1,368 @@
+@charset "utf-8";
+/* =========================================================
+   base.css —— 基础层：变量 / 重置 / 版式 / 通用组件 / 动画
+   项目：四时有序 · 节气里的中国（Web 前端期末考核作品）
+   说明：全站手写，未使用任何第三方框架
+   ========================================================= */
+
+/* ---------- 1. 设计变量（CSS 自定义属性） ---------- */
+:root {
+  /* 中式配色：宣纸、墨、朱砂、赭金、黛青 */
+  --paper: #f6f1e4;
+  --paper-2: #efe7d5;
+  --paper-3: #e7dcc4;
+  --ink: #20261f;
+  --ink-soft: #3d453c;
+  --ink-muted: #7a7365;
+  --cinnabar: #a8322d;
+  --cinnabar-light: #c4554b;
+  --gold: #ad8a4c;
+  --jade: #4f6f5a;
+  --line: rgba(32, 38, 31, 0.12);
+  --line-strong: rgba(32, 38, 31, 0.24);
+
+  /* 字体：标题用行楷，正文用宋体，引文用楷体 */
+  --font-title: "STXingkai", "华文行楷", "Xingkai SC", "STKaiti", "KaiTi", serif;
+  --font-kai: "STKaiti", "Kaiti SC", "KaiTi", "楷体", "Songti SC", serif;
+  --font-serif: "Songti SC", "STSong", "SimSun", "Noto Serif SC", serif;
+  --font-sans: "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", sans-serif;
+
+  /* 尺寸与阴影 */
+  --header-h: 74px;
+  --maxw: 1180px;
+  --radius: 14px;
+  --shadow-sm: 0 6px 18px rgba(40, 34, 20, 0.08);
+  --shadow-md: 0 18px 44px rgba(40, 34, 20, 0.14);
+  --shadow-lg: 0 30px 70px rgba(30, 26, 16, 0.22);
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+/* ---------- 2. 重置 ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box; /* 统一盒子模型口径 */
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-serif);
+  font-size: 16px;
+  line-height: 1.85;
+  color: var(--ink);
+  background-color: var(--paper);
+  background-image: url("../images/paper.jpg");
+  background-repeat: repeat;
+  background-size: 800px auto;
+  padding-top: var(--header-h); /* 为固定导航留出空间 */
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+  border: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.3s var(--ease);
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+h1, h2, h3, h4 {
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+::selection {
+  background: rgba(168, 50, 45, 0.18);
+  color: var(--ink);
+}
+
+/* 滚动条（细节美化） */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--paper-2);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(60, 66, 56, 0.35);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(60, 66, 56, 0.55);
+}
+
+/* ---------- 3. 版式 ---------- */
+.container {
+  width: 100%;
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.section {
+  padding: 92px 0;
+  position: relative;
+}
+
+.section--tight {
+  padding: 64px 0;
+}
+
+.section--bg {
+  background: linear-gradient(180deg, rgba(239, 231, 213, 0.6), rgba(246, 241, 228, 0.2));
+}
+
+/* 章节标题：眉题 + 主标题 + 墨线 */
+.section-head {
+  text-align: center;
+  margin-bottom: 56px;
+}
+
+.eyebrow {
+  display: inline-block;
+  font-family: var(--font-kai);
+  font-size: 14px;
+  letter-spacing: 0.5em;
+  text-indent: 0.5em; /* 抵消末字间距，保证视觉居中 */
+  color: var(--cinnabar);
+  margin-bottom: 14px;
+}
+
+.section-title {
+  font-family: var(--font-title);
+  font-size: clamp(30px, 4.2vw, 46px);
+  letter-spacing: 0.08em;
+  color: var(--ink);
+}
+
+.section-title .accent {
+  color: var(--cinnabar);
+}
+
+.section-sub {
+  margin-top: 16px;
+  color: var(--ink-muted);
+  font-size: 15px;
+  font-family: var(--font-kai);
+  letter-spacing: 0.1em;
+}
+
+/* 墨迹分隔线 */
+.ink-divider {
+  width: 180px;
+  height: 14px;
+  margin: 22px auto 0;
+  position: relative;
+}
+.ink-divider::before,
+.ink-divider::after {
+  content: "";
+  position: absolute;
+  top: 6px;
+  height: 1px;
+  width: 66px;
+  background: linear-gradient(90deg, transparent, var(--line-strong));
+}
+.ink-divider::before {
+  left: 0;
+}
+.ink-divider::after {
+  right: 0;
+  background: linear-gradient(270deg, transparent, var(--line-strong));
+}
+.ink-divider span {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 9px;
+  height: 9px;
+  transform: translateX(-50%) rotate(45deg);
+  background: var(--cinnabar);
+  opacity: 0.85;
+}
+
+/* 正文段落 */
+.prose p {
+  margin-bottom: 1.1em;
+  color: var(--ink-soft);
+  text-align: justify;
+  text-justify: inter-ideograph;
+}
+
+/* ---------- 4. 按钮 ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-kai);
+  font-size: 16px;
+  letter-spacing: 0.15em;
+  padding: 13px 34px;
+  border: 1px solid var(--cinnabar);
+  color: var(--cinnabar);
+  background: transparent;
+  border-radius: 2px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: color 0.4s var(--ease), box-shadow 0.4s var(--ease);
+}
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--cinnabar);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.45s var(--ease);
+  z-index: -1;
+}
+.btn:hover {
+  color: #f7f2e6;
+  box-shadow: 0 10px 26px rgba(168, 50, 45, 0.28);
+}
+.btn:hover::before {
+  transform: scaleX(1);
+}
+
+.btn--solid {
+  background: var(--cinnabar);
+  color: #f7f2e6;
+}
+.btn--solid::before {
+  background: var(--ink);
+}
+.btn--solid:hover {
+  color: #f7f2e6;
+}
+
+.btn--ghost {
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+.btn--ghost::before {
+  background: var(--ink);
+}
+
+/* ---------- 5. 通用工具类 ---------- */
+.text-center { text-align: center; }
+.mt-sm { margin-top: 14px; }
+.mt-md { margin-top: 28px; }
+.mt-lg { margin-top: 48px; }
+
+.tag {
+  display: inline-block;
+  font-family: var(--font-kai);
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  padding: 3px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  color: var(--ink-muted);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* 清除浮动（配合 float 布局使用） */
+.clearfix::after {
+  content: "";
+  display: block;
+  clear: both;
+}
+
+/* ---------- 6. 滚动显现动画 ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(34px);
+  transition: opacity 0.9s var(--ease), transform 0.9s var(--ease);
+  will-change: opacity, transform;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+.reveal.d1 { transition-delay: 0.08s; }
+.reveal.d2 { transition-delay: 0.16s; }
+.reveal.d3 { transition-delay: 0.24s; }
+.reveal.d4 { transition-delay: 0.32s; }
+
+/* ---------- 7. 关键帧动画 ---------- */
+@keyframes floatY {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes scrollHint {
+  0% { transform: translateY(0); opacity: 0; }
+  35% { opacity: 1; }
+  100% { transform: translateY(14px); opacity: 0; }
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes inkSpread {
+  from { transform: scale(0.4); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes breathe {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+
+/* 尊重用户的减少动效偏好 */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  /* 关闭动效时，滚动显现的内容必须直接可见，避免空白 */
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
