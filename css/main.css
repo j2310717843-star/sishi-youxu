@@ -1601,3 +1601,53 @@
 .shot-bare body {
   padding-top: 0 !important;
 }
+
+/* 口播讲解：视频未就绪时的占位卡 */
+.showcase--reverse .showcase-copy { order: 2; }
+.showcase--reverse .video-frame { order: 1; }
+
+.video-soon {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  background-size: cover;
+  background-position: center;
+  color: #f3ecdb;
+  text-align: center;
+  padding: 24px;
+}
+.video-soon::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(20, 24, 20, 0.42);
+}
+.video-soon > * { position: relative; z-index: 1; }
+.video-soon-badge {
+  font-family: var(--font-kai);
+  font-size: 12.5px;
+  letter-spacing: 0.4em;
+  border: 1px solid rgba(247, 242, 230, 0.45);
+  border-radius: 999px;
+  padding: 6px 16px 6px 20px;
+}
+.video-soon-text {
+  font-family: var(--font-title);
+  font-size: clamp(22px, 3vw, 34px);
+  letter-spacing: 0.14em;
+}
+.video-soon-sub {
+  font-family: var(--font-kai);
+  font-size: 13px;
+  letter-spacing: 0.16em;
+  color: rgba(240, 235, 222, 0.72);
+}
+
+@media (max-width: 860px) {
+  .showcase--reverse .showcase-copy,
+  .showcase--reverse .video-frame { order: 0; }
+}

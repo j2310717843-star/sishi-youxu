@@ -27,6 +27,7 @@
 | 页面 | 文件 | 主要内容 | 涉及技术点 |
 | --- | --- | --- | --- |
 | 首页 | `index.html` | 水墨首屏、数据统计、四季导览卡、文化板块、节气长廊跑马灯、**演示视频** | 全屏背景、Grid 卡片、数字滚动动画、跑马灯关键帧动画、`<video>` |
+| 首页·口播讲解 | `index.html#lecture` | 作者出镜讲解区块：选题理由、页面结构、技术取舍，配屏幕操作演示 | 第二段 `<video>`、16:9 占位封面 |
 | 二十四节气 | `jieqi.html` | 四季分组 24 张节气卡（含三候）、季节筛选、**24 行节气时间表**、农事/习俗**双无序列表** | 卡片布局、按钮筛选、`<table>` 斑马纹、`<ul>` 列表、锚点跳转 |
 | 节气诗词 | `shici.html` | 主推诗词图文混排、六首节气诗词卡、**原创古琴配乐播放器**、引言块 | **浮动实现图文混排**、引用 `blockquote`、`<audio>` |
 | 节气互动 | `hudong.html` | 节气知识测验（5 题判分 + 解析）、留言板（`<form>` 全套控件 + localStorage） | 表单控件（单选/下拉/滑块/文本域/复选框/按钮）、表单校验、本地存储 |
@@ -58,10 +59,12 @@ web-final-project/
 │   ├── paper.jpg           宣纸纹理（可无缝平铺）
 │   ├── seal.png            朱红印章
 │   └── video-poster.jpg    演示视频封面
+│   └── lecture-poster.jpg  口播讲解封面（占位，录制后自动替换）
 ├── audio/
 │   └── guqin.mp3           原创古琴风背景音乐（约 42 秒）
 └── video/
-    └── demo.mp4            演示视频（1280×720，约 84 秒，约 5 MB）
+    ├── demo.mp4            演示视频（1280×720，约 84 秒，约 5 MB）
+    └── lecture.mp4         口播讲解视频（录制完成后放入此路径）
 ```
 
 ## 四、考核要求对照
@@ -184,3 +187,21 @@ Chrome / Edge / Firefox / Safari 最新版本；已适配 1440 / 1024 / 768 / 37
 - 电话：182-2808-8059
 - 在线预览：<https://j2310717843-star.github.io/sishi-youxu/>
 - 源码仓库：<https://github.com/j2310717843-star/sishi-youxu>
+
+## 十二、口播讲解视频接入说明
+
+首页已预留「口播讲解」区块（`index.html` 中 `id="lecture"`），当前显示 16:9 占位卡（"录制中"）。
+
+视频录好后：
+
+1. 把文件命名为 `lecture.mp4`（H.264 + AAC，建议 720p/1080p，控制在 10–20 MB），放进 `video/` 目录；
+2. 打开 `index.html`，找到 `id="lecture"` 区块里 `<div class="video-soon">` 整块（含其注释），
+   替换为区块内注释中给出的 `<video id="lectureVideo" ...>` 代码；
+3. 若想换封面，把视频第一帧截图另存为 `images/lecture-poster.jpg` 即可。
+
+压缩参考（FFmpeg，1080p 输入压到约 15 MB）：
+
+```bash
+ffmpeg -i 原始录像.mp4 -c:v libx264 -crf 26 -preset slow -vf "scale=1280:-2" \
+       -c:a aac -b:a 128k -movflags +faststart video/lecture.mp4
+```
