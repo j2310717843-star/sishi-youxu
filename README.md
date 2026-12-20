@@ -64,7 +64,7 @@ web-final-project/
 │   └── guqin.mp3           原创古琴风背景音乐（约 42 秒）
 └── video/
     ├── demo.mp4            演示视频（1280×720，约 84 秒，约 5 MB）
-    └── lecture.mp4         口播讲解视频（录制完成后放入此路径）
+    └── lecture.mp4         口播讲解视频（1080p，约 23 MB，3 分 33 秒）
 ```
 
 ## 四、考核要求对照
@@ -190,9 +190,9 @@ Chrome / Edge / Firefox / Safari 最新版本；已适配 1440 / 1024 / 768 / 37
 
 ## 十二、口播讲解视频接入说明
 
-首页已预留「口播讲解」区块（`index.html` 中 `id="lecture"`），当前显示 16:9 占位卡（"录制中"）。
+首页已预留「口播讲解」区块（`index.html` 中 `id="lecture"`），已接入 `video/lecture.mp4`（1080p / 30fps / 3 分 33 秒 / 约 23 MB，含 2 秒印章片头与片尾署名，已做响度标准化）。
 
-视频录好后：
+此后如需替换讲解视频：
 
 1. 把文件命名为 `lecture.mp4`（H.264 + AAC，建议 720p/1080p，控制在 10–20 MB），放进 `video/` 目录；
 2. 打开 `index.html`，找到 `id="lecture"` 区块里 `<div class="video-soon">` 整块（含其注释），
